@@ -2,4 +2,4 @@ test_format = 1.0
 
 [default]
 
-test_upgrade_from.9859287.name = "Upgrade from packaging v1"
+test_upgrade_from.cfa49b7a55135d723103988d76c57278245eeb25.name = "2.38.0"
