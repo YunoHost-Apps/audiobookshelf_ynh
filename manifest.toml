@@ -71,4 +71,4 @@ ram.runtime = "50M"
     packages = "ffmpeg"
 
     [resources.nodejs]
-    version = "22"
+    version = "26"
