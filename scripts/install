@@ -7,16 +7,18 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Setting up source files..."
 
-ynh_setup_source --dest_dir="$install_dir" --source_id="main"
+ynh_setup_source --dest_dir="$install_dir/live" --source_id="main"
+
+chown -R "$app":"$app" "$install_dir"
 
 #=================================================
 # BUILD APP
 #=================================================
 ynh_script_progression "Building app..."
 
-pushd "$install_dir"
+pushd "$install_dir/live"
 	ynh_hide_warnings ynh_exec_as_app npm ci --include=dev --ignore-scripts && npm run build:server
-	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
+#	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
 	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
