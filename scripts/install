@@ -23,7 +23,7 @@ popd
 
 mv "$install_dir/tmp/dist-server" "$install_dir"
 
-pushd $install_dir
+pushd "$install_dir/dist-server"
 	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
