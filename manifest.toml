@@ -42,12 +42,6 @@ ram.runtime = "50M"
         url = "https://github.com/advplyr/audiobookshelf/archive/refs/tags/v3.0.0.tar.gz"
         sha256 = "ff99b6d47b8c2323ecb3f2dad31e0e1357c23b27d26c19c66eae41bbc2751852"
         autoupdate.strategy = "latest_github_tag"
-    
-        [resources.sources.frontend]
-        url = "https://github.com/audiobookshelf/audiobookshelf-client-react/releases/download/v1.0.1/audiobookshelf-client-runtime.tar.gz"
-        sha256 = "2d36d36e6ee435094feeb771043684b29fb0525bfb93b22218724d07505bd8c8"
-        autoupdate.strategy = "latest_github_tag"
-        autoupdate.upstream = "https://github.com/audiobookshelf/audiobookshelf-client-react"
 
     [resources.system_user]
 

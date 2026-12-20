@@ -9,8 +9,6 @@ ynh_script_progression "Setting up source files..."
 
 ynh_setup_source --dest_dir="$install_dir" --source_id="main"
 
-ynh_setup_source --dest_dir="$install_dir/client" --source_id="frontend"
-
 #=================================================
 # BUILD APP
 #=================================================
@@ -18,6 +16,7 @@ ynh_script_progression "Building app..."
 
 pushd $install_dir
 	ynh_hide_warnings ynh_exec_as_app npm ci --only=production
+	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
 #Remove unneeded files
