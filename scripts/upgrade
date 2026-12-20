@@ -22,15 +22,13 @@ ynh_setup_source --dest_dir="$install_dir" --full_replace
 ynh_script_progression "Upgrading app..."
 
 pushd $install_dir
-	ynh_hide_warnings ynh_exec_as_app npm ci --only=production
+	ynh_hide_warnings ynh_exec_as_app npm ci --only=production --ignore-scripts && npm run build:server
 	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
 #Remove unneeded files
-ynh_safe_rm "$install_dir"/.cache
 ynh_safe_rm "$install_dir"/.vscode
 ynh_safe_rm "$install_dir"/.github
-ynh_safe_rm "$install_dir"/.devcontainer
 ynh_safe_rm "$install_dir"/docs
 ynh_safe_rm "$install_dir"/.npm
 
