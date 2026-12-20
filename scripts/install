@@ -7,19 +7,14 @@ source /usr/share/yunohost/helpers
 #=================================================
 ynh_script_progression "Setting up source files..."
 
-# Download, check integrity, uncompress and patch the source from app.src
 ynh_setup_source --dest_dir="$install_dir" --source_id="main"
+
+ynh_setup_source --dest_dir="$install_dir" --source_id="frontend"
 
 #=================================================
 # BUILD APP
 #=================================================
 ynh_script_progression "Building app..."
-
-pushd $install_dir/client
-	ynh_hide_warnings ynh_exec_as_app npm ci
-	ynh_hide_warnings ynh_exec_as_app npm cache clean --force
-	ynh_hide_warnings ynh_exec_as_app npm run generate
-popd
 
 pushd $install_dir
 	ynh_hide_warnings ynh_exec_as_app npm ci --only=production
