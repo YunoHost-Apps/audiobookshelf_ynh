@@ -14,17 +14,18 @@ ynh_setup_source --dest_dir="$install_dir" --source_id="main"
 #=================================================
 ynh_script_progression "Building app..."
 
-pushd $install_dir
+pushd "$install_dir/tmp"
 	ynh_hide_warnings ynh_exec_as_app npm ci --include=dev --ignore-scripts && npm run build:server
 	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
+popd
+
+mv "$install_dir/tmp/dist-server" "$install_dir"
+
+pushd $install_dir
 	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
-#Remove unneeded files
-ynh_safe_rm "$install_dir"/.vscode
-ynh_safe_rm "$install_dir"/.github
-ynh_safe_rm "$install_dir"/docs
-ynh_safe_rm "$install_dir"/.npm
+chown -R "$app":"$app" "$install_dir"
 
 #=================================================
 # ADD A CONFIGURATION
