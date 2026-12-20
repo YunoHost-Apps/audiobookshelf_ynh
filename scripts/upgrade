@@ -16,6 +16,8 @@ ynh_script_progression "Upgrading source files..."
 
 ynh_setup_source --dest_dir="$install_dir/tmp" --full_replace
 
+chown -R "$app":"$app" "$install_dir"
+
 #=================================================
 # UPGRADE APP
 #=================================================
