@@ -9,7 +9,7 @@ ynh_script_progression "Setting up source files..."
 
 ynh_setup_source --dest_dir="$install_dir" --source_id="main"
 
-ynh_setup_source --dest_dir="$install_dir" --source_id="frontend"
+ynh_setup_source --dest_dir="$install_dir/client" --source_id="frontend"
 
 #=================================================
 # BUILD APP
