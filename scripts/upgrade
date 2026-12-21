@@ -23,14 +23,9 @@ chown -R "$app":"$app" "$install_dir"
 #=================================================
 ynh_script_progression "Upgrading app..."
 
-pushd "$install_dir/tmp"
+pushd "$install_dir/live"
 	ynh_hide_warnings ynh_exec_as_app npm ci --include=dev --ignore-scripts && npm run build:server
-	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
-popd
-
-mv "$install_dir/tmp/dist-server" "$install_dir"
-
-pushd "$install_dir/dist-server"
+#	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
 	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
