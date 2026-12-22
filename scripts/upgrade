@@ -16,9 +16,9 @@ ynh_script_progression "Upgrading source files..."
 
 if ynh_app_upgrading_from_version_before 3.0.0~ynh1
 then
-   mkdir -p "$install_dir"/tmp
-   mv "$install_dir"/* "$install_dir"/tmp
-   ynh_safe_rm "$install_dir"/tmp
+   mkdir -p /tmp/"$app"
+   mv "$install_dir"/* /tmp/"$app"
+   ynh_safe_rm /tmp/"$app"
 fi
 
 ynh_setup_source --dest_dir="$install_dir/live" --full_replace
