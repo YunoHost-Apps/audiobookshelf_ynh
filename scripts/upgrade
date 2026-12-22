@@ -14,31 +14,29 @@ ynh_systemctl --service=$app --action="stop"
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-# Download, check integrity, uncompress and patch the source from app.src
-ynh_setup_source --dest_dir="$install_dir" --full_replace
+if ynh_app_upgrading_from_version_before 3.0.0~ynh1
+then
+   mkdir -p /tmp/"$app"
+   mv "$install_dir"/* /tmp/"$app"
+   ynh_safe_rm /tmp/"$app"
+fi
+
+ynh_setup_source --dest_dir="$install_dir/live" --full_replace
+
+chown -R "$app":"$app" "$install_dir"
 
 #=================================================
 # UPGRADE APP
 #=================================================
 ynh_script_progression "Upgrading app..."
 
-pushd $install_dir/client
-	ynh_hide_warnings ynh_exec_as_app npm ci
-	ynh_hide_warnings ynh_exec_as_app npm cache clean --force
-	ynh_hide_warnings ynh_exec_as_app npm run generate
+pushd "$install_dir/live"
+	ynh_hide_warnings ynh_exec_as_app npm ci --include=dev --ignore-scripts && npm run build:server
+	ynh_hide_warnings ynh_exec_as_app npm ci --omit=dev
+	ynh_hide_warnings ynh_exec_as_app npm run fetch-client
 popd
 
-pushd $install_dir
-	ynh_hide_warnings ynh_exec_as_app npm ci --only=production
-popd
-
-#Remove unneeded files
-ynh_safe_rm "$install_dir"/.cache
-ynh_safe_rm "$install_dir"/.vscode
-ynh_safe_rm "$install_dir"/.github
-ynh_safe_rm "$install_dir"/.devcontainer
-ynh_safe_rm "$install_dir"/docs
-ynh_safe_rm "$install_dir"/.npm
+chown -R "$app":"$app" "$install_dir"
 
 #=================================================
 # UPDATE A CONFIG FILE
