@@ -5,7 +5,7 @@ name = "Audiobookshelf"
 description.en = "Audiobook server for managing and playing your audiobooks"
 description.fr = "Serveur de livres audio pour gérer et lire vos livres audio"
 
-version = "3.0.0~ynh1"
+version = "3.0.1~ynh1"
 
 maintainers = ["Navan Chauhan"]
 
@@ -39,8 +39,8 @@ ram.runtime = "50M"
 [resources]
     [resources.sources]
         [resources.sources.main]
-        url = "https://github.com/advplyr/audiobookshelf/archive/refs/tags/v3.0.0.tar.gz"
-        sha256 = "ff99b6d47b8c2323ecb3f2dad31e0e1357c23b27d26c19c66eae41bbc2751852"
+        url = "https://github.com/advplyr/audiobookshelf/archive/refs/tags/v3.0.1.tar.gz"
+        sha256 = "a6692d41541980187a433b0f108bab08612b13f9208a12e50af6073f109c66e9"
         autoupdate.strategy = "latest_github_tag"
 
     [resources.system_user]
